@@ -1,18 +1,18 @@
 {
-  "version": "0.1.0",
-  "pub_date": "2026-12-31T18:43:09Z",
+  "version": "0.1.1",
+  "pub_date": "2026-12-31T18:49:19Z",
   "platforms": {
     "darwin-aarch64-app": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSajR5RmM5eWc5VTRJa3FicGNQTDhiRWZoRkhsTGNsT2x4WXVES1dFWjB4cHp4ZStYRDhFQU9aVE5mRWp2cWlvcGhsbE9JY0NjeWpkd0lqVFh4a2Jxd0JJTG1aZWt0a0FnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzQyNTkwCWZpbGU6T3duTUNQLmFwcC50YXIuZ3oJdmVyc2lvbjowLjEuMApEVDZCMHp5V0YzMFBWVjdNTFZqVGxzRWRRT0tRRUdpMHFpVFZXYXhJYllyeDIrYnBzRWo2UEY4RkxWQVVvTFJJOTRzYVk3QzU3VG9CbytyNlMyWHFCUT09Cg==",
-      "url": "https://github.com/ownmcp/publish-trial/releases/download/v0.1.0/OwnMCP.app.tar.gz"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSajR5RmM5eWc5VXhiWjdjVktST01ScjRiczhodFV3MWZvWlM2bDZBb1NERmVLdVhtQ1d3ZmdtM3VXem4wTUVuS2NjZTFMc1cvUk1Lamo1dFB3RzRzTzlvZTN1dVFzT0E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzQyOTYwCWZpbGU6T3duTUNQLmFwcC50YXIuZ3oJdmVyc2lvbjowLjEuMQp2c1R6d3I4S1FqWU92VkpERWM5SEN1enB2Z2FLL1JMMDZLbXpnUjk2bE5FRW9sdVJMUVhNRHNMYTlsOEUxamYyWWIzL1BwKzlyUnZoVmMvejdXdE1DUT09Cg==",
+      "url": "https://github.com/ownmcp/publish-trial/releases/download/v0.1.1/OwnMCP.app.tar.gz"
     },
     "windows-x86_64-nsis": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSajR5RmM5eWc5VTBQTFZUOWpDSm5jejZDSDU0NVVNWVNtbzRjQ2paYUMvTXloSzZnUFpsWFpJcENLT3YxbFllSVQxTXAybjE4dU91Unk5UlJNWS8wTXAxT2NtRm0xeHdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzQyNTkwCWZpbGU6T3duTUNQXzAuMS4wX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuMAozRHF4OE1UMHpmOFNDcktFU25NbktjeGVhajhyY2FIOHVkT2ozTUJKQ2ttQjMxVGVxT1ZQK25JYW1ZV1AwMWk5UzgyT2hTQ0JEUUpUWGZUSnB2RnNEUT09Cg==",
-      "url": "https://github.com/ownmcp/publish-trial/releases/download/v0.1.0/OwnMCP_0.1.0_x64-setup.exe"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSajR5RmM5eWc5VXo4TVJDNlhLdkRlR0pHRTZVd2RwUVB3QXhRSlBRbkY5RUtvQkVmN2ozdE41RjhOWFBORFk4SDVwN3M1OVpuekViZEg0VVBHUHdNY0tnWnlRRXYxcXdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzQyOTYwCWZpbGU6T3duTUNQXzAuMS4xX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuMQpTM1RhK2pzeVgwSCtzU2djUmZVNTdNT0p6dWh0dGhSWmNGZUR5eXpDbWNDM0x1bENqVTQwSTVwOS9mSTI5bVNwUFRmNTkzMXQ4eEs5R2VNVmxRWnREUT09Cg==",
+      "url": "https://github.com/ownmcp/publish-trial/releases/download/v0.1.1/OwnMCP_0.1.1_x64-setup.exe"
     },
     "linux-x86_64-deb": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSajR5RmM5eWc5VTFtdkpLY25DSk4ydjNBMXpKcEJRSlRUQzI0SzRVYjdmZmk5dU5EVWszT3d1VGRrOGhuM1N2alFIRVdseW5VMVZTUE9kbUNWelJlN3RVcWNXZzlUdndRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzQyNTkxCWZpbGU6b3dubWNwXzAuMS4wX2FtZDY0LmRlYgl2ZXJzaW9uOjAuMS4wCmUrWHVqbzJTWS8rRnhBSUEraFJWYVdzeSt5K1JWTkt3RG80Y1VTZ3FHdVBGMXZPZUhzMngzUjdaOXdOWFptSDl5Nk5ZOTIxNlpRZS9MR1NHOWRPUkNRPT0K",
-      "url": "https://github.com/ownmcp/publish-trial/releases/download/v0.1.0/ownmcp_0.1.0_amd64.deb"
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVSajR5RmM5eWc5VXlMUkZLT0poMVE0ZjBXbUJTUjgvK1RmMEs5dVdQUzVIUElTT3NOREZXTjAxSkZaeEdjbUE1ZGlscWJPRUV5UDdBbnYzVm9sYXZRK0NOR1dOYWVuY0FRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NzQyOTYwCWZpbGU6b3dubWNwXzAuMS4xX2FtZDY0LmRlYgl2ZXJzaW9uOjAuMS4xCndQODJXZGszTXRuT29IZ3Qyd0VnR0NSRG03WEtxSytEU3NSYWlXKzBFc2NyZUsxV2tPUWFwSkFQTlVwanJGVVVSV1NPdW9VWitGOWo1T2tCTmtJRkJRPT0K",
+      "url": "https://github.com/ownmcp/publish-trial/releases/download/v0.1.1/ownmcp_0.1.1_amd64.deb"
     }
   }
 }

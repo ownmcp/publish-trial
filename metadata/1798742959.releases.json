@@ -3,7 +3,7 @@
     "_type": "targets",
     "spec_version": "1.0.0",
     "expires": "2028-12-28T00:00:00Z",
-    "version": 1798742292,
+    "version": 1798742959,
     "targets": {
       "releases/stable/darwin/aarch64/app/0.1.1/OwnMCP.app.tar.gz": {
         "length": 65868671,
@@ -52,7 +52,7 @@
   "signatures": [
     {
       "keyid": "bc574dc961ac2b5d8fe871d78858d78a15c616097849b5be4f879fa99c329a89",
-      "sig": "2c3aadf51b62091e200b4a0ee665f45b3b772bb4d3a6e6a9889ef86742e087b7ec16f8a70cd20ee587de4e849bc76c8370d5103eae846af0af082a5b4cd3610e"
+      "sig": "d7264f89310e0eb9f8dc0026939b47d11d35b0803cac389fec5b7fc65bd120ad6222a16c8184aefa2da97e2dba6d4c49d7e9d68f3001848611278fdf8bd33506"
     }
   ]
 }
