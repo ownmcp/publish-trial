@@ -23,7 +23,7 @@ const ROOT: &[u8] = if FIXTURE_ROOT {
     include_bytes!("../../../../release/registry/root.json")
 };
 
-const ADDRESS: &str = if FIXTURE_ROOT { "http://127.0.0.1:31812/" } else { "" };
+const ADDRESS: &str = if FIXTURE_ROOT { "http://127.0.0.1:31812/" } else { "https://ownmcp-publish-trial.daniel-ce4.workers.dev/registry/1/" };
 
 const _: () = assert!(
     FIXTURE_ROOT || !(placeholder(ROOT) || ADDRESS.is_empty()),

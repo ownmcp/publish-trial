@@ -53,7 +53,7 @@ export type Build = typeof Build.Type;
 
 export const Manifest = Schema.Struct({
   format: Schema.Literal("ownmcp-release-manifest@1"),
-  product: Schema.Literal("ownmcp/ownmcp"),
+  product: Schema.Literal("ownmcp/publish-trial"),
   component: Schema.Literal("desktop"),
   version: Version,
   tag: matching(/^v\S+$/u),

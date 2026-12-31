@@ -1,5 +1,5 @@
-export const repository = "ownmcp/ownmcp";
-export const address = "https://ownmcp.dev/updates/";
+export const repository = "ownmcp/publish-trial";
+export const address = "https://ownmcp-publish-trial.daniel-ce4.workers.dev/updates/";
 
 const [owner = "", project = ""] = repository.split("/");
 

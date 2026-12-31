@@ -1,12 +1,6 @@
 name: release
 
 on:
-  pull_request:
-  push:
-    branches: [main]
-  schedule:
-    - cron: "17 11 * * *"
-  workflow_dispatch:
   workflow_call:
     inputs:
       production:

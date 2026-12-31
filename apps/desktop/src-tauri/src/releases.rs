@@ -17,8 +17,8 @@ mod source {
     } else {
         include_bytes!("../../../../release/tuf/root.json")
     };
-    pub const METADATA: &str = if super::FIXTURE_ROOT { "" } else { "https://ownmcp.dev/updates/metadata/" };
-    pub const TARGETS: &str = if super::FIXTURE_ROOT { "" } else { "https://ownmcp.dev/updates/targets/" };
+    pub const METADATA: &str = if super::FIXTURE_ROOT { "" } else { "https://ownmcp-publish-trial.daniel-ce4.workers.dev/updates/metadata/" };
+    pub const TARGETS: &str = if super::FIXTURE_ROOT { "" } else { "https://ownmcp-publish-trial.daniel-ce4.workers.dev/updates/targets/" };
 }
 
 #[cfg(feature = "update-drill")]

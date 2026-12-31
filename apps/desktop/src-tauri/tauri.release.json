@@ -28,5 +28,5 @@
       }
     }
   },
-  "plugins": { "updater": { "endpoints": ["https://ownmcp.dev/updates/stable.json"] } }
+  "plugins": { "updater": { "endpoints": ["https://ownmcp-publish-trial.daniel-ce4.workers.dev/updates/stable.json"] } }
 }

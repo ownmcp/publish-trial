@@ -7,8 +7,8 @@ import { checkChain, reviewedRoots } from "./root.ts";
 import type { Root } from "./site.ts";
 
 const lines = {
-  registry: { folder: path.join("release", "registry"), repository: "ownmcp-integrations/registry", release: "registry-publish", daily: "registry-refresh" },
-  updates: { folder: path.join("release", "tuf"), repository: "ownmcp/ownmcp", release: "app-release", daily: "app-refresh" },
+  registry: { folder: path.join("release", "registry"), repository: "ownmcp/publish-trial", release: "registry-publish", daily: "registry-refresh" },
+  updates: { folder: path.join("release", "tuf"), repository: "ownmcp/publish-trial", release: "app-release", daily: "app-refresh" },
 } as const;
 type Line = keyof typeof lines;
 const names = ["registry", "updates"] as const;
