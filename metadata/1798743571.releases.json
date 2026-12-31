@@ -1,0 +1,58 @@
+{
+  "signed": {
+    "_type": "targets",
+    "spec_version": "1.0.0",
+    "expires": "2027-12-01T00:00:00Z",
+    "version": 1798743571,
+    "targets": {
+      "releases/stable/darwin/aarch64/app/0.1.1/OwnMCP.app.tar.gz": {
+        "length": 65868671,
+        "hashes": {
+          "sha256": "4114e2d203f3c3d615020b03dd4d35c47bd2dd82a37b400039153cb25d16b63f"
+        },
+        "custom": {
+          "channel": "stable",
+          "system": "darwin",
+          "arch": "aarch64",
+          "kind": "app",
+          "version": "0.1.1",
+          "keyId": "74470CEBF1F4C759"
+        }
+      },
+      "releases/stable/windows/x86_64/nsis/0.1.1/OwnMCP_0.1.1_x64-setup.exe": {
+        "length": 56996109,
+        "hashes": {
+          "sha256": "b472a39340493491d1bbba24c7c71783c6498c37fc7b8dbb659bd36a711c4839"
+        },
+        "custom": {
+          "channel": "stable",
+          "system": "windows",
+          "arch": "x86_64",
+          "kind": "nsis",
+          "version": "0.1.1",
+          "keyId": "74470CEBF1F4C759"
+        }
+      },
+      "releases/stable/linux/x86_64/deb/0.1.1/ownmcp_0.1.1_amd64.deb": {
+        "length": 79432976,
+        "hashes": {
+          "sha256": "ec70cb4b803bc16ed2dea2edf5ef22c764498d473743584e03418116f33f0335"
+        },
+        "custom": {
+          "channel": "stable",
+          "system": "linux",
+          "arch": "x86_64",
+          "kind": "deb",
+          "version": "0.1.1",
+          "keyId": "74470CEBF1F4C759"
+        }
+      }
+    }
+  },
+  "signatures": [
+    {
+      "keyid": "62e930098edcc73ebe88569a110c0c6669e4671ca17f2988e732d6e7cd353c37",
+      "sig": "d0f5c3671572dfeebc7b683253bf8d01bdf31dc94be7c3c37be30eba85c5f6a42c4d7f1c1109bf7e589cb326f0a8f5e5b093f09c264b4d33c3ab77fe60a70e07"
+    }
+  ]
+}
