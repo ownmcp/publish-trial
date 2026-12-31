@@ -3,47 +3,47 @@
     "_type": "targets",
     "spec_version": "1.0.0",
     "expires": "2028-12-28T00:00:00Z",
-    "version": 1798736160,
+    "version": 1798740485,
     "targets": {
-      "releases/stable/darwin/aarch64/app/0.1.0/OwnMCP.app.tar.gz": {
-        "length": 65870818,
+      "releases/stable/darwin/aarch64/app/0.1.1/OwnMCP.app.tar.gz": {
+        "length": 65868671,
         "hashes": {
-          "sha256": "87dcaff0c9fb1c371e75e70bd580abcdac3c61767cabcd5b096258a5aeb09764"
+          "sha256": "4114e2d203f3c3d615020b03dd4d35c47bd2dd82a37b400039153cb25d16b63f"
         },
         "custom": {
           "channel": "stable",
           "system": "darwin",
           "arch": "aarch64",
           "kind": "app",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "keyId": "024E15A900D3C8A9"
         }
       },
-      "releases/stable/windows/x86_64/nsis/0.1.0/OwnMCP_0.1.0_x64-setup.exe": {
-        "length": 56996106,
+      "releases/stable/windows/x86_64/nsis/0.1.1/OwnMCP_0.1.1_x64-setup.exe": {
+        "length": 56996109,
         "hashes": {
-          "sha256": "dfaa72d378c4deb8cdb440dafbf9d4f8ae3f787ac0beb6c75f87f8ed219bcdd2"
+          "sha256": "b472a39340493491d1bbba24c7c71783c6498c37fc7b8dbb659bd36a711c4839"
         },
         "custom": {
           "channel": "stable",
           "system": "windows",
           "arch": "x86_64",
           "kind": "nsis",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "keyId": "024E15A900D3C8A9"
         }
       },
-      "releases/stable/linux/x86_64/deb/0.1.0/ownmcp_0.1.0_amd64.deb": {
-        "length": 79435290,
+      "releases/stable/linux/x86_64/deb/0.1.1/ownmcp_0.1.1_amd64.deb": {
+        "length": 79432976,
         "hashes": {
-          "sha256": "82184e7f88de35438047eadc48140ad687c9ee9bf0070ea95db1e7c678344513"
+          "sha256": "ec70cb4b803bc16ed2dea2edf5ef22c764498d473743584e03418116f33f0335"
         },
         "custom": {
           "channel": "stable",
           "system": "linux",
           "arch": "x86_64",
           "kind": "deb",
-          "version": "0.1.0",
+          "version": "0.1.1",
           "keyId": "024E15A900D3C8A9"
         }
       }
@@ -52,7 +52,7 @@
   "signatures": [
     {
       "keyid": "0c99d6715196beaeadddc37044deed9b67e12bf9100a63654869fc7d0121bf50",
-      "sig": "66d36b0313b941d12030b54a5548c722472ccab7be19dda77fb32dc4f8e6385518c4cca0699115deb9c910a8d3b42ad80f2747ed4cd8bbc017a65399b3226b0c"
+      "sig": "d2b81237657b1b0ed714005e506af4f04bedd6e3bbfe9d286aa28bbe00f54c7f27208cf741a9a64e825a92b5cd8084ea4f37fad70c872263851c98259397a407"
     }
   ]
 }
