@@ -1,0 +1,107 @@
+import { Effect } from "effect"
+import { Component, Mount } from "effect/ui"
+import type { Html } from "effect/ui/html"
+import { Dialog as DialogPrimitive } from "effect/ui/kit"
+import type * as View from "effect/ui/View"
+import { Button } from "./button.ts"
+import { Icon } from "./icon.ts"
+import { XIcon } from "./icons.ts"
+import { ScrollArea } from "./scroll-area.ts"
+import { cn } from "./utils.ts"
+
+export const dialogOverlayClass =
+  "fixed inset-0 isolate z-50 bg-black/10 duration-100 supports-backdrop-filter:backdrop-blur-xs data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0"
+
+export const dialogContentClass =
+  "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[min(24rem,calc(100%-2rem))] -translate-x-1/2 -translate-y-1/2 gap-(--dialog-gap) rounded-xl bg-background p-(--dialog-inset) text-sm ring-1 ring-foreground/10 duration-100 outline-none data-open:animate-in data-open:fade-in-0 motion-safe:data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 motion-safe:data-closed:zoom-out-95"
+
+export const dialogHeaderClass = "flex flex-col gap-2"
+
+export const dialogFooterClass = "flex justify-end gap-2"
+
+export const dialogTitleClass = "leading-none font-medium"
+
+export const dialogDescriptionClass = "text-sm text-muted-foreground *:[a]:underline *:[a]:underline-offset-3 *:[a]:hover:text-foreground"
+
+export type DialogParts = Component.Headless.Parts<typeof DialogPrimitive>
+
+const presses = ["mousedown", "click"] as const
+
+const HoldRepeatedPress = Mount.make("ownmcp/HoldRepeatedPress", {}, (popup: HTMLElement) =>
+  Effect.sync(() => {
+    const dialog = popup.parentElement ?? popup
+    let pressed = false
+    const hold = (event: MouseEvent) => {
+      if (event.detail < 2) {
+        for (const press of presses) window.removeEventListener(press, hold, true)
+      } else if (!pressed || !(event.target instanceof Node && popup.contains(event.target))) {
+        event.preventDefault()
+        event.stopImmediatePropagation()
+      }
+    }
+    const watch = () => {
+      for (const press of presses) window.addEventListener(press, hold, true)
+    }
+    watch()
+    dialog.addEventListener("click", () => {
+      pressed = true
+      watch()
+    })
+    popup.addEventListener("keydown", (event) => {
+      if (!event.repeat || event.key !== "Enter" || !(event.target instanceof Element) || event.target.closest("button, a") === null) return
+      event.preventDefault()
+      event.stopImmediatePropagation()
+    }, true)
+    return Component.noop
+  }))
+
+export const Dialog = <Msg>(
+  h: Html.H<Msg>,
+  options: {
+    readonly key: string
+    readonly open: boolean
+    readonly onOpen?: NoInfer<Msg> | undefined
+    readonly onClose: NoInfer<Msg>
+    readonly returnsFocus?: boolean | undefined
+    readonly startsOnPart?: boolean | undefined
+    readonly onClosed?: NoInfer<Msg> | undefined
+    readonly view: (dialog: DialogParts) => View.Content<NoInfer<Msg>>
+  }
+) =>
+  DialogPrimitive(h, {
+    key: options.key,
+    props: { open: options.open, initialFocus: options.startsOnPart === true, finalFocus: options.returnsFocus !== false },
+    onEmit: { RequestedOpen: () => options.onOpen, RequestedClose: () => options.onClose, Settled: ({ open }) => (open ? undefined : options.onClosed) },
+    view: options.view
+  })
+
+export const DialogContent = <Msg>(
+  h: Html.H<Msg>,
+  dialog: DialogParts,
+  options: { readonly closeLabel: string; readonly class?: string | undefined },
+  ...children: ReadonlyArray<View.Input<NoInfer<Msg>>>
+) =>
+  dialog.portal(h.div)?.children(
+    dialog.backdrop(h.div.class(cn(dialogOverlayClass, "supports-backdrop-filter:backdrop-blur-none")))?.attr("data-slot", "dialog-overlay"),
+    dialog
+      .popup(h.div.class(cn(dialogContentClass, "flex max-h-[calc(100%-2rem)] flex-col", options.class)))
+      .onMount(HoldRepeatedPress())
+      .attr("data-slot", "dialog-content")
+      .children(
+        ...children,
+        Button(h, { variant: "ghost", size: "icon-sm", class: "absolute top-2 right-2", element: dialog.close(h.button) })
+          .attrs({ "aria-label": options.closeLabel, "data-slot": "dialog-close" })
+          .children(Icon(h, XIcon))
+      )
+  )
+
+export const DialogHeader = <Msg>(h: Html.H<Msg>) => h.div.class(dialogHeaderClass).attr("data-slot", "dialog-header")
+
+export const DialogBody = <Msg>(h: Html.H<Msg>, options: { readonly key: string; readonly label: string }, ...children: ReadonlyArray<View.Content<NoInfer<Msg>>>) =>
+  ScrollArea(h, { key: options.key, label: options.label, class: "-mr-(--dialog-inset) flex min-h-0 flex-col", contentClass: "pr-(--dialog-inset)" }, ...children)
+
+export const DialogFooter = <Msg>(h: Html.H<Msg>) => h.div.class(dialogFooterClass).attr("data-slot", "dialog-footer")
+
+export const DialogTitle = <Msg>(h: Html.H<Msg>, dialog: DialogParts) => dialog.title(h.h2.class(dialogTitleClass)).attr("data-slot", "dialog-title")
+
+export const DialogDescription = <Msg>(h: Html.H<Msg>, dialog: DialogParts) => dialog.description(h.p.class(dialogDescriptionClass)).attr("data-slot", "dialog-description")

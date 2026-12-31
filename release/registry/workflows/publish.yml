@@ -1,0 +1,284 @@
+name: publish
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: The commit whose summary you read. Without it, the run builds and signs nothing.
+        required: false
+
+permissions:
+  contents: read
+
+env:
+  OWNMCP_SHA: "0000000000000000000000000000000000000000"
+  ADDRESS: https://registry.ownmcp.dev/1/
+  FIRST_ROOT: ownmcp/release/registry/root.json
+  AGAINST: served
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    name: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      sha256: ${{ steps.candidate.outputs.sha256 }}
+      base: ${{ steps.candidate.outputs.base }}
+    steps:
+      - name: Check out the change and the reviewed state before it
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: registry
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Check out the pinned tools
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ownmcp/ownmcp
+          ref: ${{ env.OWNMCP_SHA }}
+          path: ownmcp
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+          no-cache: true
+      - name: Require one pin of the tools in every workflow, on main of ownmcp/ownmcp
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pins=$(grep --recursive --no-filename '^ *OWNMCP_SHA:' registry/.github/workflows | sort --unique)
+          if [ "$pins" != "  OWNMCP_SHA: \"$OWNMCP_SHA\"" ]; then
+            echo "::error::The workflows do not all name $OWNMCP_SHA."
+            exit 1
+          fi
+          status=$(gh api "repos/ownmcp/ownmcp/compare/main...$OWNMCP_SHA" --jq .status)
+          case "$status" in
+            behind | identical) ;;
+            *) echo "::error::$OWNMCP_SHA is not on main of ownmcp/ownmcp."; exit 1 ;;
+          esac
+      - name: Refuse tools that are older than the ones before this change
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          held=$(git -C registry ls-tree HEAD^1 .github/workflows/publish.yml)
+          if [ -n "$held" ]; then
+            before=$(git -C registry show HEAD^1:.github/workflows/publish.yml | sed -n 's/^  OWNMCP_SHA: "\(.*\)"$/\1/p')
+            if [[ ! $before =~ ^[0-9a-f]{40}$ ]]; then
+              echo "::error::The publish.yml before this change names no readable commit of the tools."
+              exit 1
+            fi
+            status=$(gh api "repos/ownmcp/ownmcp/compare/$before...$OWNMCP_SHA" --jq .status)
+            case "$status" in
+              ahead | identical) ;;
+              *) echo "::error::$OWNMCP_SHA does not follow $before, the tools before this change."; exit 1 ;;
+            esac
+          fi
+      - name: Install the packages of the tools
+        working-directory: ownmcp
+        run: bun install --frozen-lockfile --ignore-scripts
+      - name: Check out the served tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: served
+          path: served
+          persist-credentials: false
+      - name: Build the candidate
+        id: candidate
+        run: |
+          git -C registry worktree add --quiet --detach ../reviewed HEAD^1
+          bun ownmcp/release/registry/state.ts newest served "$ADDRESS" registry/roots "$FIRST_ROOT" served.json | tee -a "$GITHUB_OUTPUT"
+          bun ownmcp/release/registry/candidate.ts registry reviewed served.json "$AGAINST" candidate | tee -a "$GITHUB_OUTPUT"
+          { echo "Commit $(git -C registry rev-parse HEAD)"; echo; cat candidate/summary.md; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$(wc -c < "$GITHUB_STEP_SUMMARY")" -gt 1000000 ]; then
+            echo "::error::This summary has more than 1,000,000 bytes. GitHub drops a summary above 1 MiB."
+            exit 1
+          fi
+      - name: Test each recipe and show its changed values
+        run: |
+          shopt -s nullglob
+          recipe() { bun ownmcp/apps/engine/src/main.ts cli recipe "$@"; }
+          for directory in registry/recipes/*/; do
+            id=$(basename "$directory")
+            recipe validate "$directory"
+            recipe test "$directory"
+            if [ -d "candidate/before/$id" ]; then
+              recipe diff "candidate/before/$id" "$directory" > values.txt
+              { echo "### Changed values of $id"; echo; echo '~~~~~~~~text'; cat values.txt; echo '~~~~~~~~'; echo; } >> "$GITHUB_STEP_SUMMARY"
+            fi
+          done
+          if [ "$(wc -c < "$GITHUB_STEP_SUMMARY")" -gt 1000000 ]; then
+            echo "::error::This summary has more than 1,000,000 bytes. GitHub drops a summary above 1 MiB."
+            exit 1
+          fi
+      - name: Show whether a release would change the served tree
+        run: bun ownmcp/release/registry/state.ts news served "$ADDRESS" registry/roots "$FIRST_ROOT" candidate/recipes.json | tee -a "$GITHUB_STEP_SUMMARY"
+
+  sign:
+    name: sign
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.commit != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: registry-publish
+    permissions:
+      contents: write
+    steps:
+      - name: Refuse a commit whose summary nobody read
+        env:
+          READ: ${{ inputs.commit }}
+        run: |
+          if [ "$READ" != "$GITHUB_SHA" ]; then
+            echo "::error::The input names another commit than $GITHUB_SHA. Read the summary of $GITHUB_SHA, then start publish.yml with it."
+            exit 1
+          fi
+      - name: Check out the reviewed commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: registry
+          persist-credentials: false
+      - name: Refuse a run that is older than main
+        run: |
+          newest=$(git -C registry ls-remote origin refs/heads/main | cut -f1)
+          if [ "$newest" != "$GITHUB_SHA" ]; then
+            echo "::error::main has a newer commit than this run. Start publish.yml again."
+            exit 1
+          fi
+      - name: Check out the served tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: served
+          path: served
+          persist-credentials: false
+      - name: Check out the pinned tools
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ownmcp/ownmcp
+          ref: ${{ env.OWNMCP_SHA }}
+          path: ownmcp
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+          no-cache: true
+      - name: Refuse a release when another one was served since the build
+        env:
+          BASE: ${{ needs.build.outputs.base }}
+        run: |
+          now=$(bun --no-install ownmcp/release/registry/state.ts newest served "$ADDRESS" registry/roots "$FIRST_ROOT")
+          if [ "$now" != "base=$BASE" ]; then
+            echo "::error::Another release was served first. Start publish.yml again."
+            exit 1
+          fi
+      - name: Build recipes.json again and sign it when its hash is the one of the build
+        env:
+          SHA256: ${{ needs.build.outputs.sha256 }}
+          REGISTRY_RECIPES_KEY: ${{ secrets.REGISTRY_RECIPES_KEY }}
+          REGISTRY_FRESHNESS_KEY: ${{ secrets.REGISTRY_FRESHNESS_KEY }}
+        run: bun --no-install ownmcp/release/registry/sign.ts release served registry "$SHA256"
+      - name: Push the signed tree
+        env:
+          MESSAGE: "release: Serve ${{ needs.build.outputs.sha256 }}"
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git -C served add --all --force
+          git -C served -c user.name=registry -c user.email=registry@users.noreply.github.com commit --quiet --message "$MESSAGE"
+          if ! git -C served -c credential.helper= -c credential.helper='!gh auth git-credential' push origin HEAD:refs/heads/served; then
+            if [ "$(git -C served ls-remote origin refs/heads/served | cut -f1)" = "$(git -C served rev-parse HEAD^)" ]; then
+              echo "::error::The push was refused, although nothing else was served since the build."
+            else
+              echo "::error::Another release was served first. Start publish.yml again."
+            fi
+            exit 1
+          fi
+
+  deploy:
+    name: deploy
+    needs: sign
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment: github-pages
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          path: registry
+          persist-credentials: false
+      - name: Check out the served tree
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: served
+          path: served
+          persist-credentials: false
+      - name: Check out the pinned tools
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ownmcp/ownmcp
+          ref: ${{ env.OWNMCP_SHA }}
+          path: ownmcp
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+          no-cache: true
+      - name: Refuse a served tree that no release signed or that is older than the public one
+        run: bun --no-install ownmcp/release/registry/state.ts check-deploy served "$ADDRESS" registry/roots "$FIRST_ROOT"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: served
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+  verify:
+    name: verify
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out the reviewed commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: registry
+          persist-credentials: false
+      - name: Check out the pinned tools
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ownmcp/ownmcp
+          ref: ${{ env.OWNMCP_SHA }}
+          path: ownmcp
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+          no-cache: true
+      - name: Install the pinned Rust toolchain
+        working-directory: ownmcp
+        run: bun scripts/rust-toolchain.ts
+      - name: Build the reader of the desktop app
+        working-directory: ownmcp/apps/desktop
+        run: cargo build --locked -p ownmcp-trust --example check
+      - name: Read the release from the public address as a new device
+        env:
+          SHA256: ${{ needs.build.outputs.sha256 }}
+        run: |
+          for attempt in $(seq 1 30); do
+            read=$(ownmcp/apps/desktop/target/debug/examples/check "$RUNNER_TEMP/device-$attempt" registry/roots/1.root.json "$ADDRESS" recipes.json 4000000) || read=none
+            echo "Attempt $attempt: $read"
+            if [ "${read%% *}" = "$SHA256" ]; then exit 0; fi
+            sleep 30
+          done
+          echo "::error::The public address does not serve $SHA256."
+          exit 1

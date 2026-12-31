@@ -1,0 +1,120 @@
+[
+  {
+    "client": "codex-cli",
+    "build": "0.172.0",
+    "system": "linux",
+    "filesystem": "ext4",
+    "route": "localStdio",
+    "scope": "personal",
+    "operation": "creation",
+    "date": "2026-12-09"
+  },
+  {
+    "client": "codex-cli",
+    "build": "0.180.0",
+    "system": "linux",
+    "route": "localStdio",
+    "scope": "personal",
+    "operation": "accountRead",
+    "date": "2026-12-23"
+  },
+  {
+    "client": "claude-code",
+    "build": "2.1.357",
+    "system": "linux",
+    "route": "localStdio",
+    "scope": "personal",
+    "operation": "accountRead",
+    "date": "2026-12-23"
+  },
+  {
+    "client": "claude-code",
+    "build": "2.1.357",
+    "system": "win32",
+    "route": "localStdio",
+    "scope": "personal",
+    "operation": "accountRead",
+    "date": "2026-12-23"
+  },
+  {
+    "client": "claude-code",
+    "build": "2.1.357",
+    "system": "darwin",
+    "route": "localStdio",
+    "scope": "personal",
+    "operation": "accountRead",
+    "date": "2026-12-23"
+  },
+  {
+    "client": "codex-cli",
+    "build": "0.180.0",
+    "system": "win32",
+    "route": "localStdio",
+    "scope": "personal",
+    "operation": "accountRead",
+    "date": "2026-12-23"
+  },
+  {
+    "client": "codex-cli",
+    "build": "0.180.0",
+    "system": "darwin",
+    "route": "localStdio",
+    "scope": "personal",
+    "operation": "accountRead",
+    "date": "2026-12-23"
+  },
+  {
+    "client": "claude-code",
+    "build": "2.1.358",
+    "system": "linux",
+    "route": "localStdio",
+    "scope": "personal",
+    "operation": "vendorWrite",
+    "date": "2026-12-24"
+  },
+  {
+    "client": "claude-code",
+    "build": "2.1.358",
+    "system": "win32",
+    "route": "localStdio",
+    "scope": "personal",
+    "operation": "vendorWrite",
+    "date": "2026-12-24"
+  },
+  {
+    "client": "claude-code",
+    "build": "2.1.358",
+    "system": "darwin",
+    "route": "localStdio",
+    "scope": "personal",
+    "operation": "vendorWrite",
+    "date": "2026-12-24"
+  },
+  {
+    "client": "codex-cli",
+    "build": "0.180.0",
+    "system": "linux",
+    "route": "localStdio",
+    "scope": "personal",
+    "operation": "vendorWrite",
+    "date": "2026-12-24"
+  },
+  {
+    "client": "codex-cli",
+    "build": "0.180.0",
+    "system": "win32",
+    "route": "localStdio",
+    "scope": "personal",
+    "operation": "vendorWrite",
+    "date": "2026-12-24"
+  },
+  {
+    "client": "codex-cli",
+    "build": "0.180.0",
+    "system": "darwin",
+    "route": "localStdio",
+    "scope": "personal",
+    "operation": "vendorWrite",
+    "date": "2026-12-24"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "name": "@ownmcp.dev/icu",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Elastic-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "bun test --timeout 60000"
+  },
+  "exports": {
+    ".": "./index.ts",
+    "./build": "./build.ts",
+    "./conformance": "./conformance.ts"
+  }
+}

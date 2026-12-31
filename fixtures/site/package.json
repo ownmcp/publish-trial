@@ -1,0 +1,17 @@
+{
+  "name": "@ownmcp.dev/fixture-site",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "bun test --timeout 60000"
+  },
+  "exports": {
+    ".": "./site.ts"
+  },
+  "dependencies": {
+    "@effect/platform-bun": "4.2.0",
+    "effect": "4.2.0"
+  }
+}

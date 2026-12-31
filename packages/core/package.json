@@ -1,0 +1,46 @@
+{
+  "name": "@ownmcp.dev/core",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Elastic-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "bun test --timeout 60000"
+  },
+  "exports": {
+    "./account": "./account.ts",
+    "./activity": "./activity.ts",
+    "./attempt": "./attempt.ts",
+    "./catalog": "./catalog.ts",
+    "./connect": "./connect.ts",
+    "./describe": "./describe.ts",
+    "./dispatcher": "./dispatcher.ts",
+    "./executor": "./executor.ts",
+    "./grant": "./grant.ts",
+    "./journal": "./journal.ts",
+    "./json-text": "./json-text.ts",
+    "./kernel": "./kernel.ts",
+    "./limit-store": "./limit-store.ts",
+    "./limits": "./limits.ts",
+    "./log": "./log.ts",
+    "./mirror-answers": "./mirror-answers.ts",
+    "./mirror-pages": "./mirror-pages.ts",
+    "./recipe": "./recipe.ts",
+    "./recipe-check": "./recipe-check.ts",
+    "./redact": "./redact.ts",
+    "./retry-after": "./retry-after.ts",
+    "./schedule": "./schedule.ts",
+    "./schedule-store": "./schedule-store.ts",
+    "./sentences": "./sentences.ts",
+    "./time": "./time.ts",
+    "./tool": "./tool.ts",
+    "./windows": "./windows.ts"
+  },
+  "dependencies": {
+    "@ownmcp.dev/contracts": "workspace:*",
+    "@ownmcp.dev/format": "workspace:*",
+    "canonicalize": "5.1.0",
+    "clockworktz": "1.0.2",
+    "effect": "4.2.0"
+  }
+}

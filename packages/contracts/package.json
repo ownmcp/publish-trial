@@ -1,0 +1,36 @@
+{
+  "name": "@ownmcp.dev/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "bun test --timeout 60000"
+  },
+  "exports": {
+    "./account-data": "./account-data.ts",
+    "./attempt": "./attempt.ts",
+    "./authoring": "./authoring.ts",
+    "./capture": "./capture.ts",
+    "./connect": "./connect.ts",
+    "./core": "./core.ts",
+    "./controls": "./controls.ts",
+    "./device-activity": "./device-activity.ts",
+    "./errors": "./errors.ts",
+    "./file": "./file.ts",
+    "./grant": "./grant.ts",
+    "./labeled-line": "./labeled-line.ts",
+    "./need": "./need.ts",
+    "./portable-settings": "./portable-settings.ts",
+    "./profile": "./profile.ts",
+    "./result": "./result.ts",
+    "./schedule": "./schedule.ts",
+    "./settings": "./settings.ts",
+    "./storage": "./storage.ts",
+    "./tailscale": "./tailscale.ts",
+    "./unlisted": "./unlisted.ts"
+  },
+  "dependencies": {
+    "effect": "4.2.0"
+  }
+}

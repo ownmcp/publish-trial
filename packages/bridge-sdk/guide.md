@@ -1,0 +1,81 @@
+# Write a bridge
+
+This package has the types that a bridge and OwnMCP share. The rules behind them are in `docs/bridge-contract.md`.
+
+1. **Write `capabilities.json` first.** Name only what your bridge does today. OwnMCP refuses an operation that the file does not name, without asking your bridge.
+   Each read operation names in `entities` the kinds of data that it returns, such as `course`. The list may be empty. A person can turn off an operation for an assistant, and OwnMCP then closes the saved data of its kinds too. So each kind that your bridge delivers needs an operation that returns it. The kind `person` is internal: no operation names it.
+2. **Write `signIn`.** Offer the steps with `signIn.offer`, and return what the provider says about the account. Name each page and each app that a step opens under `signIn` in the file.
+3. **Write `connect`.** Return `events` and one function for each operation in the file. Put each open socket and timer into the scope, so that it closes with the account. Start from the checkpoints in `saved`.
+   `connect` may return before the connection to the provider is open. Report `disconnected` then, and `ready` once it is open. Confirm no event to the provider before `connect` has returned. If your library confirms on receipt, connect it only when OwnMCP begins to read `events`, as `fixtures/chat/bridge.ts` does.
+   Give `ThreadCleared` and `ThreadDeleted` the time of the last message in `lastMessageAt`, or the time of the change in `timestamp`. Take both from the provider, never from the clock of the device. Without a time OwnMCP deletes nothing.
+   A row holds no content of another kind. Leave the text of a message out of a thread and out of your own rows.
+4. **Keep the session in `host.store`.** Name every key that a change depends on in `reads`. Keep in `host.directory` only what you can make again from the session.
+   If your provider renews tokens, run the renewal in a fiber of its own that all calls join, and let a finalizer of the connection wait at most 3 seconds for its answer. `fixtures/chat/bridge.ts` is the example.
+   If a newer version of your bridge changes what it saves, raise `writes`, name the step in `migrations`, and pass `state` with `migrate` and `opens`.
+5. **Send once.** Turn off the retries of your library for writes, and answer `Unknown` if you lose the answer.
+   Send each write with `redirect: "manual"` and answer `Unknown` to a redirect. After a 401, send the write once more only if your provider checks the token before it takes the write, or drops a repeated id. If it only drops a repeated id, a 401 proves nothing: answer `Unknown`, unless the second send is accepted.
+   Name `findPost` if your provider can say which message belongs to the id of a write. Leave it out if the provider needs the chat too, and never look for an equal text.
+6. **Move files as streams.** `download` answers with `from: 0` whenever it gives the bytes from the start, also if `resume` asks for the rest. Give a `version` only if the provider has one that changes with the bytes. Pass `from` and `size` to `bounded`. Answer with `from` above 0 only together with the `version` of `resume`.
+   For an upload, read `content` of each file to its end before you send the message. Posts can overlap, so name each upload after the id of its post. Name in `limits` how many files a message can have.
+7. **Pass it to `defineBridge`,** which reads the file and refuses a wrong one.
+8. **Run the shared cases against it.** Do this in a checkout of [`ownmcp/ownmcp`](https://github.com/ownmcp/ownmcp), because this package has neither the command nor `fixtures/chat/`:
+
+   ```sh
+   bun run test:bridge-conformance --bridge <file>
+   ```
+
+   A relative `<file>` counts from the root of the checkout. It has a `Candidate` as its default export, whose type is in `fixtures/chat/case.ts`:
+   - `bridge` is what `defineBridge` returned.
+   - `platforms` names the platforms whose cases it has to pass, such as `["Signal"]`.
+   - `stage` starts an invented service for one case. It plays what the case says that the service does, and it counts what reaches it. `fixtures/chat/candidate.ts` and `fixtures/chat/service.ts` are the example.
+   - `without` names what the platform does not have, such as `["mentions"]`. The report lists each case and each probe that this leaves out, and you answer for this list. A bridge fails if its `capabilities.json` names `history` and `without` names both forms of it, or if it has a rule in `deliveries` and `without` names `"connection"`.
+
+   The cases in `fixtures/conformance/every-platform.json` hold for every bridge. They run with the ids of the first platform that you name. Each case runs on every route that `messaging` names. After a write the check waits 3 seconds for a second send.
+   The check ends each case and each probe at a time limit. It cannot end a bridge that blocks the process itself, such as with `while (true) {}`. Only the time limit of your CI job ends that run.
+   If your file names `download`, or `post` with more than 0 in `filesPerMessage`, the check also moves files of 250 to 400 bytes. Your `stage` then has to do this:
+   - After `FileHeld` the service holds that `content` under that `version`. A second `FileHeld` with the same id replaces it. With `sends` the service states the size of `content` and sends that many bytes. With `unstated` it sends all bytes and states no size, also not as `Content-Length`. With `stalls` it sends the first half of `content` and keeps the answer open.
+     If your bridge takes the size from `Content-Length`, a server library corrects or refuses a wrong one. Write such an answer to the socket yourself: the head with the size of `content`, then the bytes of `sends`, and then close the connection.
+   - `open()` counts the open connections and the answers that are not at their end, so also such a download.
+   - `count("open downloads")` counts the answers with a file that are not at their end, and nothing else. A long poll does not count here.
+   - `count("requests for a range")` counts the requests that ask for a part of a file.
+   - `lastWrite` has the `files` of the message as the service holds them, with their size and SHA-256.
+
+   The check sends a message while no connection is open, and it connects while the provider is away. Your `stage` then has to do this:
+   - After `MessageSent` without a connection the service keeps the message for the next one, and `play` returns once the bridge has taken it.
+   - `count("confirmations")` counts what the bridge has confirmed to the service.
+
+   The check sees a confirmation that leaves while `connect` still runs, such as in a bridge that waits in `connect` for its provider. A bridge that opens its connection in a fiber of its own can confirm too early in rare cases, and the check does not see that. Check yourself that nothing connects before OwnMCP reads `events`.
+
+   If your file names `findPost`, the service has to keep the id of the write beside each message, also after `NextWrite` with `lost` and for a later connection. After `NextLookup` the next lookup ends as `ends` says: `lost` is an answer that nobody can read, `unavailable` is the status 502, and `cut` is a cut connection.
+
+   If your platform renews tokens, the check also ends the session. Your `stage` then has to do this after `TokenEnds`:
+   - `given` answers the renewal with the token in `next`. `late` changes the token as well and holds its answer until `RenewalAnswered`. `play` returns once the bridge has asked for the renewal, so before the answer. The check then ends the connection, and only after that it plays `RenewalAnswered`.
+   - `kept` changes the token too, and the answer gets lost. From then on the service refuses each call with the old token.
+   - `lost` and `held` leave the old token valid. `lost` is an answer that nobody can read, and `held` is none at all.
+   - `unsaid` tells the bridge nothing. The service refuses every call with the old token from then on, only the renewal still takes it, and `play` returns at once.
+
+   The check then runs these calls with the refused session, if your file names them, and your bridge has to report `signed_out`: `history`, `fetchMessage`, `getThread`, `download`, `findPost`, `post` with and without a file, `edit` and `delete`. It does not run the ones under `operations`, so check these yourself. A bridge whose calls need no token of their own passes.
+   With `unsaid` the check also asks two calls at once, and it interrupts the only call during a renewal. If the bridge asks for no renewal, the report has a `not declared` line.
+
+   The check also ends the connection during an upload, a write and a download, and it calls the functions of the connection again after the end. The end may take 10 seconds in this check, and from its beginning the bridge sends no new request. The engine is stricter: it ends the worker 5 seconds after the end began. A save that still runs then is lost, and the mark stays. The check allows more time than the engine because some machines are slow. After `NextWrite` with `held` the service takes the write and gives no answer.
+
+   A bridge for whole files alone passes, and so does one without a version or without files. The report has a line for each probe that this leaves out.
+   For `since` and `until` in the `coverage` of a page, the check looks for a message of that time that did not arrive. It does not compare `from` and `to`, and it does not see the `coverage` of `HistoryDone`, so check these yourself.
+   Before a renewal the check sees that the store changed, and not what changed. Check yourself that this is the mark.
+   The check reads only the newest message at the service. If a second post overtakes a wrong message before either post has an answer, the check does not see it.
+   A passed check shows that the named cases are right. It does not prove a bridge free of faults.
+   [`fixtures/chat/capabilities.json`](https://github.com/ownmcp/ownmcp/blob/main/fixtures/chat/capabilities.json) is a whole file as an example, with every required field.
+
+| Import | What it has |
+| --- | --- |
+| `@ownmcp.dev/bridge-sdk` | `Bridge`, `Host`, `Network`, `SiteAnswer`, `RequestRefused`, `defineBridge`, `ChatError` |
+| `@ownmcp.dev/bridge-sdk/attempt` | the steps of a sign-in, and `allowsStep` |
+| `@ownmcp.dev/bridge-sdk/capabilities` | the format of `capabilities.json`, and `allowsRequest` |
+| `@ownmcp.dev/bridge-sdk/connect` | the connection, its events and changes |
+| `@ownmcp.dev/bridge-sdk/history` | the requests and pages of older messages |
+| `@ownmcp.dev/bridge-sdk/identity` | the ids and addresses |
+| `@ownmcp.dev/bridge-sdk/media` | files in both directions, and `bounded`, which stops a download at its limit |
+| `@ownmcp.dev/bridge-sdk/message` | a message in its four states, and `validMentions` |
+| `@ownmcp.dev/bridge-sdk/post` | the writes and what became of them |
+| `@ownmcp.dev/bridge-sdk/session-store` | the saved session |
+| `@ownmcp.dev/bridge-sdk/state-format` | the versions of the saved session, its changes, and `migrationPath` |

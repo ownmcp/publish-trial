@@ -1,0 +1,40 @@
+{
+  "name": "@ownmcp.dev/mirror",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Elastic-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "bun test --timeout 60000"
+  },
+  "exports": {
+    "./capture": "./capture.ts",
+    "./carrier": "./carrier.ts",
+    "./changelog": "./changelog.ts",
+    "./credential": "./credential.ts",
+    "./erase": "./erase.ts",
+    "./fence": "./fence.ts",
+    "./gate": "./gate.ts",
+    "./generation": "./generation.ts",
+    "./lifetime": "./lifetime.ts",
+    "./migrate": "./migrate.ts",
+    "./mirror": "./mirror.ts",
+    "./rotation": "./rotation.ts",
+    "./search": "./search.ts",
+    "./snapshot": "./snapshot.ts",
+    "./storage": "./storage.ts",
+    "./storage-authority": "./storage-authority.ts",
+    "./storage-doctor": "./storage-doctor.ts",
+    "./storage-limit": "./storage-limit.ts",
+    "./storage-reclaim": "./storage-reclaim.ts",
+    "./store": "./store.ts",
+    "./unicode": "./unicode.ts"
+  },
+  "dependencies": {
+    "@ownmcp.dev/contracts": "workspace:*",
+    "@ownmcp.dev/core": "workspace:*",
+    "@ownmcp.dev/icu": "workspace:*",
+    "@ownmcp.dev/sqlcipher": "workspace:*",
+    "effect": "4.2.0"
+  }
+}

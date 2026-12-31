@@ -1,0 +1,18 @@
+{
+  "name": "@ownmcp.dev/protocol",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "bun test --timeout 60000"
+  },
+  "exports": {
+    "./companion": "./companion.ts",
+    "./interface": "./interface.ts"
+  },
+  "dependencies": {
+    "@ownmcp.dev/contracts": "workspace:*",
+    "effect": "4.2.0"
+  }
+}

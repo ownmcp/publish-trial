@@ -1,0 +1,32 @@
+{
+  "build": {
+    "beforeBuildCommand": "bun run build && bun ../../scripts/release/repair.ts target/ownmcp-repair/repair.txt"
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/macos/icon.icns", "icons/icon.ico"],
+    "externalBin": ["binaries/ownmcp-engine"],
+    "resources": {
+      "../target/ownmcp-repair/repair.txt": "repair.txt",
+      "../../../docs/guides/local.md": "guides/local.txt",
+      "../../../docs/guides/leave-client.md": "guides/leave-client.txt",
+      "../../../docs/guides/start-fresh.md": "guides/start-fresh.txt",
+      "../../../docs/guides/signed-out.md": "guides/signed-out.txt"
+    },
+    "macOS": { "minimumSystemVersion": "15.2", "signingIdentity": "-", "hardenedRuntime": false },
+    "linux": { "deb": { "desktopTemplate": "linux/main.desktop", "postRemoveScript": "linux/postrm", "depends": ["libc6 (>= 2.41)", "libayatana-appindicator3-1", "xvfb", "xauth", "openbox"] } },
+    "windows": {
+      "allowDowngrades": false,
+      "webviewInstallMode": { "type": "downloadBootstrapper", "silent": true },
+      "nsis": {
+        "template": "windows/installer.nsi",
+        "installerHooks": "windows/hooks.nsh",
+        "customLanguageFiles": { "English": "windows/English.nsh" },
+        "installMode": "currentUser",
+        "installerTarget": "x86-unicode"
+      }
+    }
+  },
+  "plugins": { "updater": { "endpoints": ["https://ownmcp.dev/updates/stable.json"] } }
+}

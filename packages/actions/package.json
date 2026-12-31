@@ -1,0 +1,24 @@
+{
+  "name": "@ownmcp.dev/actions",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Elastic-2.0",
+  "type": "module",
+  "scripts": {
+    "test": "bun test --timeout 60000"
+  },
+  "exports": {
+    "./registry": "./registry.ts",
+    "./client": "./client.ts",
+    "./control": "./control.ts",
+    "./clients": "./clients.ts",
+    "./qualified": "./qualified.ts",
+    "./signals": "./signals.ts",
+    "./reports": "./reports.ts",
+    "./cli": "./cli.ts"
+  },
+  "dependencies": {
+    "@ownmcp.dev/contracts": "workspace:*",
+    "effect": "4.2.0"
+  }
+}

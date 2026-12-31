@@ -1,0 +1,28 @@
+name: rendered media
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize, labeled, unlabeled]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  rendered_media:
+    name: rendered media
+    if: github.event.pull_request.head.repo.full_name != github.repository || !startsWith(github.head_ref, 'train/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: read
+    steps:
+      - uses: stickerdaniel/pr-guardrails@2e1667f81c9b32c5dfd78e2f81bb8a973822143e # v2.0.0
+        with:
+          check: rendered-media
+          rendered-paths: |
+            **/README.md
+            docs/
+          media-waiver-label: no-visual-change
