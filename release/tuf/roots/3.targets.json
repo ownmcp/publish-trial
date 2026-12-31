@@ -1,0 +1,49 @@
+{
+  "signed": {
+    "_type": "targets",
+    "spec_version": "1.0.0",
+    "version": 3,
+    "expires": "2028-12-28T00:00:00Z",
+    "delegations": {
+      "keys": {
+        "bc574dc961ac2b5d8fe871d78858d78a15c616097849b5be4f879fa99c329a89": {
+          "keytype": "ed25519",
+          "scheme": "ed25519",
+          "keyval": {
+            "public": "865e1b97bb62707a16bf962c9d2f57d2b589abc9bf6c2ce2171f7f07283afb80"
+          }
+        }
+      },
+      "roles": [
+        {
+          "name": "releases",
+          "keyids": [
+            "bc574dc961ac2b5d8fe871d78858d78a15c616097849b5be4f879fa99c329a89"
+          ],
+          "threshold": 1,
+          "paths": [
+            "releases/*"
+          ],
+          "terminating": true
+        }
+      ]
+    },
+    "targets": {
+      "updater/minisign.pub": {
+        "length": 114,
+        "hashes": {
+          "sha256": "fb953ba5e32c180f3abf7269f253732c6b9af8812b2a8839c456b4f82a84ba75"
+        },
+        "custom": {
+          "keyId": "533D28F75C21E363"
+        }
+      }
+    }
+  },
+  "signatures": [
+    {
+      "keyid": "2a285ec24082c19d452fa571f252f53453d01dd70b1c98003c79fdd9d3e9bd6d",
+      "sig": "c63b3a3d176a2db997063d485a106b691844565a40824c2fc5c61f206afc3f1a63745722a6395f945b90242d84448da464d7410f32ebfeaa65c3315c7e569d0f"
+    }
+  ]
+}
