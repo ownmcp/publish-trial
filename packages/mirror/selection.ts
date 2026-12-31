@@ -49,9 +49,9 @@ export const unicodeSelection = {
   },
   win32: {
     target: "win32-x64",
-    candidate: "2e0259480b40beb5b067da906ca021704e2be634",
-    run: 48278743865,
-    librarySha256: "197412a77e3679d27fd3b53e13d0e72f8919bb8c4effc280da395aca3d5c0288",
+    candidate: "159adfe61896419803a68d1bd2c5fd1772164174",
+    run: 52987828604,
+    librarySha256: "50f289f573bef49ef64fb3586f5eb79f6906240bc97a45196e0c26fdad2ba146",
     dataSha256: "208a8392975e81a351fd9e3759f7a2c7a5659c97ef258c7a7435e2d9c31a61ce",
   },
   darwin: {
