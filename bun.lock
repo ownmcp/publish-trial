@@ -19,7 +19,7 @@
     },
     "apps/desktop": {
       "name": "@ownmcp.dev/desktop",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
         "@ownmcp.dev/actions": "workspace:*",
         "@ownmcp.dev/contracts": "workspace:*",
@@ -41,7 +41,7 @@
     },
     "apps/engine": {
       "name": "@ownmcp.dev/engine",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "dependencies": {
         "@effect/platform-bun": "4.2.0",
         "@ownmcp.dev/actions": "workspace:*",

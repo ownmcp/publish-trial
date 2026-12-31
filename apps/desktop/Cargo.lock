@@ -3002,7 +3002,7 @@ checksum = "1a80800c0488c3a21695ea981a54918fbb37abf04f4d0720c453632255e2ff0e"
 
 [[package]]
 name = "ownmcp"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "atk",
  "aws-lc-rs",
@@ -3046,7 +3046,7 @@ dependencies = [
 
 [[package]]
 name = "ownmcp-control"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -3054,7 +3054,7 @@ dependencies = [
 
 [[package]]
 name = "ownmcp-control-generate"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "prettyplease",
  "schemars 0.8.22",
@@ -3066,7 +3066,7 @@ dependencies = [
 
 [[package]]
 name = "ownmcp-supervisor"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ownmcp-control",
  "rustix",
@@ -3076,7 +3076,7 @@ dependencies = [
 
 [[package]]
 name = "ownmcp-trust"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
